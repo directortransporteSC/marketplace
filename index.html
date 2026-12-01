@@ -12,7 +12,10 @@
 <meta property="og:url" content="https://marketplace.specialcar.com.co/"/>
 <meta property="og:image" content="https://marketplace.specialcar.com.co/assets/logo.png"/>
 <link rel="icon" href="assets/logo.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="preload" as="image" href="assets/carro2.png"/>
 <style>
 :root {
   --blue:#2d3c8e; --blue-dark:#1a2460; --blue-light:#3d52bf;
@@ -678,22 +681,31 @@ footer{background:var(--blue-dark);color:#b8c4ee;padding:56px 40px 28px;}
 
 <!-- ══════ PAGE: INICIO ══════ -->
 <div class="page active" id="page-inicio">
-  <section class="hero">
-    <div class="hero-bg-pattern"></div>
-    <div class="hero-diagonal"></div>
+  <section class="hero hero-photo">
+    <!-- Carrusel de portada: agrega o cambia fotos aquí (ideal 1920×1080, horizontales) -->
+    <div class="hero-slides" id="heroSlides">
+      <img class="hero-slide active" src="assets/carro2.png" alt="Camioneta blanca Special CAR de transporte especial"/>
+      <img class="hero-slide" src="assets/sede1-3.JPG" alt="Van blanca de transporte especial en la vitrina" loading="lazy"/>
+      <img class="hero-slide" src="assets/carro4.png" alt="SUV blanca Special CAR" loading="lazy"/>
+      <img class="hero-slide" src="assets/sede1-2.JPG" alt="Entrega de vehículos blancos en la vitrina" loading="lazy"/>
+      <img class="hero-slide" src="assets/carro3.png" alt="Vehículo blanco Special CAR en la ciudad" loading="lazy"/>
+      <img class="hero-slide" src="assets/carro5.png" alt="SUV blanca de transporte especial" loading="lazy"/>
+      <img class="hero-slide" src="assets/carro1.png" alt="Renault Duster blanca Special CAR" loading="lazy"/>
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-ctrl">
+      <button class="hero-arrow" onclick="heroMove(-1)" aria-label="Foto anterior">&#8249;</button>
+      <button class="hero-arrow" onclick="heroMove(1)" aria-label="Foto siguiente">&#8250;</button>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
     <div class="hero-content">
       <div class="hero-text">
-        <span class="hero-tag">🚗 Bogotá, Colombia</span>
-        <h1>Tu vehículo<br/><em>ideal,</em><br/>a tu alcance</h1>
-        <p>En Special CAR encontrarás vehículos nuevos y usados, financiación ágil, taller mecánico y todos los servicios que requieres en un solo lugar.</p>
+        <span class="hero-tag"><span class="plate">Servicio especial <small>· Bogotá</small></span></span>
+        <h1>Tu vehículo <em>ideal</em>,<br/>a tu alcance</h1>
+        <p>Vehículos de transporte especial de placa blanca, nuevos y usados, con financiación ágil, taller mecánico y todos los servicios que requieres en un solo lugar.</p>
         <div class="hero-btns">
-          <a href="#" class="btn-gold" onclick="showPage('catalogo',null)">Ver catálogo</a>
-          <a href="#" class="btn-wh-outline" onclick="showPage('credito',null)">Simular crédito</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-logo-big">
-          <img src="assets/logo2.png" " alt="Special CAR" onerror="this.style.fontSize='80px';this.outerHTML='<span style=font-size:80px>🚗</span>'"/>
+          <a href="#" class="btn-gold" onclick="showPage('catalogo',null);return false;">Ver catálogo</a>
+          <a href="#" class="btn-wh-outline" onclick="showPage('credito',null);return false;">Simular crédito</a>
         </div>
       </div>
     </div>
@@ -713,15 +725,40 @@ footer{background:var(--blue-dark);color:#b8c4ee;padding:56px 40px 28px;}
         <div class="divider"></div>
         <p>Desde la compra de tu vehículo hasta el mantenimiento, seguros y transporte especial — todo en Special CAR.</p>
       </div>
+      <!-- Servicios: cambia la foto de cada tarjeta en el atributo src -->
       <div class="services-grid">
-        <div class="srv-card"><div class="srv-icon">🚗</div><h3>Venta de Vehículos</h3><p>Nuevos y usados. Amplio inventario con los mejores precios del mercado y garantía de calidad.</p></div>
-        <div class="srv-card"><div class="srv-icon">💳</div><h3>Crédito Rápido</h3><p>Financiación flexible con cuotas a tu medida. Aprobación ágil con o sin cuota inicial.</p></div>
-        <div class="srv-card"><div class="srv-icon">🔧</div><h3>Taller Mecánico</h3><p>Mantenimiento preventivo y correctivo. Técnicos certificados con equipos de diagnóstico de ultima generación.</p></div>
-        <div class="srv-card"><div class="srv-icon">🚐</div><h3>Transporte Especial</h3><p>Contratos de transporte escolar, empresarial y turístico. Flota moderna y conductores certificados.</p></div>
-        <div class="srv-card"><div class="srv-icon">🛡️</div><h3>Seguros & SOAT</h3><p>Venta de SOAT, pólizas todo riesgo y seguros especializados. Las mejores aseguradoras.</p></div>
-        <div class="srv-card"><div class="srv-icon">🏢</div><h3>Alianzas CDA</h3><p>Tramitamos tu revisión técnico-mecánica y revision preventiva con nuestros centros aliados. Rápido y sin filas.</p></div>
-        <div class="srv-card"><div class="srv-icon">🔄</div><h3>Carros con Ingresos</h3><p>Invierte en un vehículo que trabaje para ti. Plataformas de transporte especial hecha a tu medida.</p></div>
-        <div class="srv-card"><div class="srv-icon">📋</div><h3>Peritaje & Trámites</h3><p>Asesoria de tramites y servicios relacionados con la propiedad y uso de vehículos.</p></div>
+        <a href="#" class="srv-card srv-photo" onclick="showPage('catalogo',null);return false;">
+          <div class="srv-img"><img src="assets/sede1-2.JPG" alt="Venta de Vehículos" loading="lazy"/></div>
+          <div class="srv-info"><div class="srv-icon">🚗</div><h3>Venta de Vehículos</h3><p>Nuevos y usados. Amplio inventario con los mejores precios del mercado y garantía de calidad.</p><span class="srv-more">Ver catálogo →</span></div>
+        </a>
+        <a href="#" class="srv-card srv-photo" onclick="showPage('credito',null);return false;">
+          <div class="srv-img"><img src="assets/sede2-3.JPG" alt="Crédito Rápido" loading="lazy"/></div>
+          <div class="srv-info"><div class="srv-icon">💳</div><h3>Crédito Rápido</h3><p>Financiación flexible con cuotas a tu medida. Aprobación ágil con o sin cuota inicial.</p><span class="srv-more">Simular crédito →</span></div>
+        </a>
+        <a href="#" class="srv-card srv-photo" onclick="window.open('https://pits.specialcar.com.co/','_blank','noopener');return false;">
+          <div class="srv-img"><img src="assets/talleres.jpg" alt="Taller Mecánico" loading="lazy"/></div>
+          <div class="srv-info"><div class="srv-icon">🔧</div><h3>Taller Mecánico</h3><p>Mantenimiento preventivo y correctivo. Técnicos certificados con equipos de diagnóstico de última generación.</p><span class="srv-more">Ir a Special Pits →</span></div>
+        </a>
+        <a href="#" class="srv-card srv-photo" onclick="showPage('servicios',null);return false;">
+          <div class="srv-img"><img src="assets/sede1-3.JPG" alt="Transporte Especial" loading="lazy"/></div>
+          <div class="srv-info"><div class="srv-icon">🚐</div><h3>Transporte Especial</h3><p>Contratos de transporte escolar, empresarial y turístico. Flota moderna y conductores certificados.</p><span class="srv-more">Ver servicios →</span></div>
+        </a>
+        <a href="#" class="srv-card srv-photo" onclick="showPage('seguros',null);return false;">
+          <div class="srv-img"><img src="assets/grua.png" alt="Seguros & SOAT" loading="lazy"/></div>
+          <div class="srv-info"><div class="srv-icon">🛡️</div><h3>Seguros & SOAT</h3><p>Venta de SOAT, pólizas todo riesgo y seguros especializados. Las mejores aseguradoras.</p><span class="srv-more">Ver seguros →</span></div>
+        </a>
+        <a href="#" class="srv-card srv-photo" onclick="showPage('servicios',null);return false;">
+          <div class="srv-img"><img src="assets/sede2-1.JPG" alt="Alianzas CDA" loading="lazy"/></div>
+          <div class="srv-info"><div class="srv-icon">🏢</div><h3>Alianzas CDA</h3><p>Tramitamos tu revisión técnico-mecánica y revisión preventiva con nuestros centros aliados. Rápido y sin filas.</p><span class="srv-more">Ver más →</span></div>
+        </a>
+        <a href="#" class="srv-card srv-photo" onclick="showPage('catalogo',null);return false;">
+          <div class="srv-img"><img src="assets/carro3.png" alt="Carros con Ingresos" loading="lazy"/></div>
+          <div class="srv-info"><div class="srv-icon">🔄</div><h3>Carros con Ingresos</h3><p>Invierte en un vehículo que trabaje para ti. Plataformas de transporte especial hechas a tu medida.</p><span class="srv-more">Ver vehículos →</span></div>
+        </a>
+        <a href="#" class="srv-card srv-photo" onclick="showPage('servicios',null);return false;">
+          <div class="srv-img"><img src="assets/sede3-1.png" alt="Peritaje & Trámites" loading="lazy"/></div>
+          <div class="srv-info"><div class="srv-icon">📋</div><h3>Peritaje & Trámites</h3><p>Asesoría de trámites y servicios relacionados con la propiedad y uso de vehículos.</p><span class="srv-more">Ver más →</span></div>
+        </a>
       </div>
     </div>
   </section>
@@ -733,12 +770,8 @@ footer{background:var(--blue-dark);color:#b8c4ee;padding:56px 40px 28px;}
         <h2>Lo que dicen <em>nuestros clientes</em></h2>
         <div class="divider"></div>
       </div>
-      <div class="test-grid">
-        <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"Compré mi carro en Special CAR  y el proceso fue muy sencillo. Me aprobaron el crédito en 2 días y me entregaron el vehículo en perfectas condiciones."</p><div class="test-author"><div class="test-avatar">JR</div><div><div class="test-name">Juan Ramírez</div><div class="test-role">Comprador de vehículo usado</div></div></div></div>
-        <div class="test-card"><div class="test-stars">★★★★</div><p class="test-text">"El taller mecánico es bueno. Muy profesionales, pude ver con su aplicacion todo lo que le hicieron al carro y los precios son muy justos. Volvería sin dudarlo."</p><div class="test-author"><div class="test-avatar">MP</div><div><div class="test-name">María Pérez</div><div class="test-role">Cliente taller mecánico</div></div></div></div>
-        <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"Contraté el servicio de transporte empresarial y estoy muy satisfecha. Conductores responsables, vehículos en buen estado y siempre puntuales."</p><div class="test-author"><div class="test-avatar">CG</div><div><div class="test-name">Claudia Gómez</div><div class="test-role">Contrato transporte escolar</div></div></div></div>
-        <div class="test-card"><div class="test-stars">★★★★</div><p class="test-text">"Vendí mi vehículo de forma rápida, segura y con un precio justo. Me despreocupé totalmente de los trámites legales y el pago fue inmediato. La mejor decisión para evitar riesgos y complicaciones."</p><div class="test-author"><div class="test-avatar">WP</div><div><div class="test-name">Wilson Pantano</div><div class="test-role">Retoma de vehículo usado</div></div></div></div>
-      </div>
+      <!-- Los testimonios se editan en js/redesign.js (lista TESTIMONIOS) -->
+      <div class="test-grid" id="testGrid"></div>
     </div>
   </section>
 </div>
@@ -826,6 +859,7 @@ footer{background:var(--blue-dark);color:#b8c4ee;padding:56px 40px 28px;}
             <div class="sede-map-embed">
               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.6778463058604!2d-74.12351322502096!3d4.651423195323418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9b74daf6d585%3A0x5458c60693318f37!2sSpecial%20Car%20Pits!5e0!3m2!1ses-419!2sco!4v1778165954755!5m2!1ses-419!2sco" width="100%" height="220" style="border:0;display:block;border-radius:0 0 8px 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
+            <a class="sede-web-btn" href="https://www.specialcar.com.co/" target="_blank" rel="noopener">🌐 Visitar página de la sede →</a>
           </div>
         </div>
 
@@ -852,6 +886,7 @@ footer{background:var(--blue-dark);color:#b8c4ee;padding:56px 40px 28px;}
             <div class="sede-map-embed">
               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.2505568487354!2d-74.05598781538521!3d4.726485729199453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9b85c6f3445f%3A0x38c9883cb9e4cf17!2sSpecial%20Car!5e0!3m2!1ses-419!2sco!4v1778166060313!5m2!1ses-419!2sco" width="100%" height="220" style="border:0;display:block;border-radius:0 0 8px 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
+            <a class="sede-web-btn" href="#" onclick="showPage('catalogo',null);return false;">🚐 Ver vehículos en vitrina →</a>
           </div>
         </div>
 
@@ -873,10 +908,10 @@ footer{background:var(--blue-dark);color:#b8c4ee;padding:56px 40px 28px;}
             <div class="sede-item"><div class="sede-item-icon">📞</div><div class="sede-item-text"><strong>Teléfono</strong><span><a href="tel:+573011354863">+57 301 135 4863</a></span></div></div>
             <div class="sede-item"><div class="sede-item-icon">🕐</div><div class="sede-item-text"><strong>Horario</strong><span>Lun – Vier: 8:00 am – 6:00 pm<br/>Sáb: 9:00 am – 12:00 pm</span></div></div>
             <div class="sede-item"><div class="sede-item-icon">🔧</div><div class="sede-item-text"><strong>Especialidad</strong><span>Taller mecánico preventivo & correctivo</span></div></div>
-            <a href="https://pits.specialcar.com.co/" target="_blank" style="display:block;margin-top:14px;background:linear-gradient(135deg,#2d6a2d,#3d8a3d);color:#fff;text-align:center;padding:12px;border-radius:var(--r-sm);font-family:var(--font-h);font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;transition:.2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">🌐 Visitar sitio web del taller →</a>
-            <div class="sede-map-embed" style="margin-top:14px;">
+            <div class="sede-map-embed">
               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.6778463058604!2d-74.12351322502096!3d4.651423195323418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9b74daf6d585%3A0x5458c60693318f37!2sSpecial%20Car%20Pits!5e0!3m2!1ses-419!2sco!4v1778165954755!5m2!1ses-419!2sco" width="100%" height="200" style="border:0;display:block;border-radius:0 0 8px 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
+            <a class="sede-web-btn green" href="https://pits.specialcar.com.co/" target="_blank" rel="noopener">🌐 Visitar sitio web del taller →</a>
           </div>
         </div>
 
@@ -2420,5 +2455,11 @@ function submitPub() {
   showToast('✅ ¡Solicitud enviada! Un asesor te contactará pronto.');
 }
 </script>
+<div class="video-overlay" id="videoOverlay" onclick="if(event.target===this)closeTestimonyVideo()">
+  <button class="video-close" onclick="closeTestimonyVideo()" aria-label="Cerrar video">✕</button>
+  <div class="video-box" id="videoBox"></div>
+</div>
+<link rel="stylesheet" href="css/redesign.css"/>
+<script src="js/redesign.js"></script>
 </body>
 </html>

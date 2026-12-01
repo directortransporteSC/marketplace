@@ -204,6 +204,7 @@ function buildCard(v) {
     + '<div style="position:relative">'
     + imgHtml
     + '<span class="v-badge ' + (v.condition==='Nuevo'?'badge-new':'badge-used') + '">' + escapeHtml(v.condition||'Usado') + '</span>'
+    + (v.docs && v.docs.tipo_servicio === 'publico' ? '<span class="plate">Servicio especial</span>' : '')
     + '<button class="v-fav-btn ' + (isFav?'on':'') + '" onclick="event.stopPropagation();toggleFav(\'' + v.id + '\',this)" title="' + (isFav?'Quitar':'Guardar') + '">' + (isFav?'♥':'♡') + '</button>'
     + '</div>'
     + '<div class="v-body">'
