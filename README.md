@@ -111,6 +111,17 @@ https://TU_USUARIO.github.io/NOMBRE_REPOSITORIO/
 
 ---
 
+## 🔒 Seguridad (IMPORTANTE — leer antes de publicar)
+
+- **Nunca** escribas contraseñas en `js/supabase.js` ni en ningún archivo del repo: es público.
+- La *anon key* de Supabase sí puede estar en el código; lo que protege los datos son las políticas RLS.
+- Ejecuta `supabase_seguridad.sql` en el SQL Editor: solo los correos de la tabla `public.admins` pueden crear, editar o borrar vehículos y fotos.
+- En Supabase → **Authentication → Sign In / Providers**, desactiva **"Allow new users to sign up"**. Los admins se crean a mano.
+- Para agregar un admin: créalo en Authentication → Users y luego
+  `insert into public.admins (email, label) values ('correo@specialcar.com.co', 'Nombre');`
+
+---
+
 ## 🔧 Cómo agregar más administradores
 
 1. Ve a Supabase → **Authentication → Users → Add user**

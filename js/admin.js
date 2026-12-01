@@ -496,8 +496,10 @@ async function saveVehicle() {
       sellers:   sellersList,
       docs:      extra.docs     || null,
       testimony: extra.testimony|| null,
-      sold:      false,
     };
+    // Solo los vehículos NUEVOS arrancan como disponibles; al editar se conserva
+    // el estado "vendido" (antes se perdía al guardar cualquier cambio).
+    if (!editId) vFull.sold = false;
     window._adminExtra = null;
 
     let error, result;

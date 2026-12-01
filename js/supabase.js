@@ -28,14 +28,30 @@ function initSupabase() {
    IMPORTANTE: estas credenciales deben coincidir con
    los usuarios creados en Supabase Auth (ver README).
    ─────────────────────────────────────────────── */
+/* ⚠️ NUNCA escribas contraseñas en este archivo: el repositorio es público.
+   Esta lista solo sirve para mostrar el nombre en el panel. Quién puede
+   editar lo decide la tabla public.admins en Supabase (supabase_seguridad.sql). */
 const ADMINS = [
-  { user: 'adminusados@specialcar.com.co', label: 'Admin' },/*UsadosSC2026*/
-  { user: 'ceo@specialcar.com.co', label: 'Gerencia' },/*CeoSC2026*/
-  { user: 'directortransporte@specialcar.com.co', label: 'SuperAdmin' },/*AdminSC2026*/
+  { user: 'adminusados@specialcar.com.co', label: 'Admin' },
+  { user: 'ceo@specialcar.com.co', label: 'Gerencia' },
+  { user: 'directortransporte@specialcar.com.co', label: 'SuperAdmin' },
   // Agrega más si necesitas (hasta 5 recomendado)
 ];
 
 // ─── Utilidades ────────────────────────────────
+// Escapa texto antes de insertarlo con innerHTML (evita inyección de HTML/JS)
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+// Solo permite URLs http(s) (fotos/video); cualquier otra cosa se descarta
+function safeUrl(u) {
+  return /^https?:\/\//i.test(String(u || '')) ? escapeHtml(u) : '';
+}
+// WhatsApp: solo dígitos
+function onlyDigits(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+
 function formatPrice(n) {
   return new Intl.NumberFormat('es-CO', {
     style: 'currency', currency: 'COP', maximumFractionDigits: 0
@@ -79,7 +95,7 @@ function openGallery(urls, el) {
   el.innerHTML =
     _slideUrls.map((src,i) =>
       `<div class="gallery-slide ${i===0?'active':''}">
-        <img src="${src}" alt="Foto ${i+1}" loading="lazy"
+        <img src="${safeUrl(src)}" alt="Foto ${i+1}" loading="lazy"
              style="width:100%;height:100%;object-fit:contain;background:#0a0e28;display:block;cursor:zoom-in;"
              onclick="if(typeof openLightbox==='function') openLightbox(_slideUrls, ${i});"
              title="Clic para ver en pantalla completa"/>
@@ -105,7 +121,7 @@ function showSpinner(msg='Cargando...') {
   if (!s) {
     s = document.createElement('div');
     s.id = 'globalSpinner';
-    s.innerHTML = `<div class="spinner-box"><div class="spinner"></div><p>${msg}</p></div>`;
+    s.innerHTML = `<div class="spinner-box"><div class="spinner"></div><p>${escapeHtml(msg)}</p></div>`;
     s.style.cssText = 'position:fixed;inset:0;background:rgba(26,47,110,.45);z-index:999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px)';
     document.body.appendChild(s);
   } else {
