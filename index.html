@@ -4,6 +4,14 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Special CAR Usados — Venta & Servicios Automotrices</title>
+<meta name="description" content="Vehículos usados verificados, financiación, seguros y servicios automotrices en Colombia. Special CAR Usados."/>
+<link rel="canonical" href="https://marketplace.specialcar.com.co/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Special CAR Usados — Venta & Servicios Automotrices"/>
+<meta property="og:description" content="Vehículos usados verificados, financiación y seguros en Colombia."/>
+<meta property="og:url" content="https://marketplace.specialcar.com.co/"/>
+<meta property="og:image" content="https://marketplace.specialcar.com.co/assets/logo.png"/>
+<link rel="icon" href="assets/logo.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
 <style>
 :root {
@@ -1981,7 +1989,7 @@ function renderLightbox() {
   document.getElementById('lbCounter').textContent = (lbIdx+1) + ' / ' + lbImgs.length;
   const th = document.getElementById('lbThumbs');
   th.innerHTML = lbImgs.map(function(src,i) {
-    return '<img src="'+src+'" class="lightbox-thumb'+(i===lbIdx?' active':'')+'" onclick="lbIdx='+i+';renderLightbox()" loading="lazy"/>';
+    return '<img src="'+safeUrl(src)+'" class="lightbox-thumb'+(i===lbIdx?' active':'')+'" onclick="lbIdx='+i+';renderLightbox()" loading="lazy"/>';
   }).join('');
 }
 document.getElementById('lightbox').addEventListener('click', function(e) {
@@ -2172,13 +2180,13 @@ function openSoldModal(id) {
     specs.innerHTML = specItems.filter(function(s){ return !!s[1]; }).map(function(s){
       return '<div style="background:var(--blue-pale);border:1px solid var(--blue-soft);border-radius:var(--r-sm);padding:10px;text-align:center;">'
         + '<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);margin-bottom:3px;font-family:var(--font-h);">' + s[0] + '</div>'
-        + '<div style="font-size:13px;font-weight:700;color:var(--blue-dark);">' + s[1] + '</div></div>';
+        + '<div style="font-size:13px;font-weight:700;color:var(--blue-dark);">' + escapeHtml(s[1]) + '</div></div>';
     }).join('');
   }
 
   var desc = document.getElementById('soldVehicleDesc');
   if (desc) {
-    if (v.description) { desc.innerHTML = v.description.replace(/\n/g,'<br>'); desc.style.display = 'block'; }
+    if (v.description) { desc.innerHTML = escapeHtml(v.description).replace(/\n/g,'<br>'); desc.style.display = 'block'; }
     else { desc.style.display = 'none'; }
   }
 
@@ -2263,7 +2271,7 @@ function buildDocsHTML(v) {
     if (!val) return '';
     return '<div style="background:var(--off);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;">'
       + '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--mid);margin-bottom:4px;">' + label + '</div>'
-      + '<div style="font-size:14px;font-weight:700;color:var(--blue-dark);">' + val + '</div></div>';
+      + '<div style="font-size:14px;font-weight:700;color:var(--blue-dark);">' + escapeHtml(val) + '</div></div>';
   }
 
   function priceBadge(label, val) {
@@ -2332,15 +2340,15 @@ function buildSellersHTML(v) {
   return '<div style="margin-top:4px;">'
     + '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);margin-bottom:10px;font-family:var(--font-h);">📞 Contactar ' + (sellers.length>1?'vendedores':'vendedor') + '</div>'
     + sellers.map(function(s,i){
-        var wa = s.whatsapp ? 'https://wa.me/57'+s.whatsapp+'?text='+encodeURIComponent('Hola, me interesa el '+(v.brand||'')+' '+(v.model||'')+' '+(v.year||'')) : '';
-        var em = s.email ? 'mailto:'+s.email+'?subject='+encodeURIComponent('Consulta: '+(v.brand||'')+' '+(v.model||'')+' '+(v.year||'')) : '';
+        var wa = s.whatsapp ? 'https://wa.me/57'+onlyDigits(s.whatsapp)+'?text='+encodeURIComponent('Hola, me interesa el '+(v.brand||'')+' '+(v.model||'')+' '+(v.year||'')) : '';
+        var em = s.email ? 'mailto:'+encodeURIComponent(s.email)+'?subject='+encodeURIComponent('Consulta: '+(v.brand||'')+' '+(v.model||'')+' '+(v.year||'')) : '';
         return '<div style="background:var(--blue-pale);border:1px solid var(--blue-soft);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">'
-          +'<div style="width:36px;height:36px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-h);font-weight:900;font-size:15px;flex-shrink:0;">'+(( s.name||'V').charAt(0).toUpperCase())+'</div>'
-          +'<div style="flex:1;min-width:0;"><div style="font-family:var(--font-h);font-weight:800;font-size:14px;color:var(--blue-dark);">'+(s.name||'Vendedor '+(i+1))+(i===0?' <span style="font-size:10px;background:var(--gold);color:var(--blue-dark);padding:1px 8px;border-radius:10px;font-weight:700;margin-left:4px;">Principal</span>':'')+'</div>'
-          +(s.phone?'<div style="font-size:12px;color:var(--mid);">📞 '+s.phone+'</div>':'')+'</div>'
+          +'<div style="width:36px;height:36px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-h);font-weight:900;font-size:15px;flex-shrink:0;">'+escapeHtml((s.name||'V').charAt(0).toUpperCase())+'</div>'
+          +'<div style="flex:1;min-width:0;"><div style="font-family:var(--font-h);font-weight:800;font-size:14px;color:var(--blue-dark);">'+escapeHtml(s.name||'Vendedor '+(i+1))+(i===0?' <span style="font-size:10px;background:var(--gold);color:var(--blue-dark);padding:1px 8px;border-radius:10px;font-weight:700;margin-left:4px;">Principal</span>':'')+'</div>'
+          +(s.phone?'<div style="font-size:12px;color:var(--mid);">📞 '+escapeHtml(s.phone)+'</div>':'')+'</div>'
           +'<div style="display:flex;gap:6px;flex-wrap:wrap;">'
-          +(wa?'<a href="'+wa+'" target="_blank"><button class="btn btn-whatsapp btn-sm">💬 WhatsApp</button></a>':'')
-          +(em?'<a href="'+em+'"><button class="btn btn-email btn-sm">✉️ Correo</button></a>':'')
+          +(wa?'<a href="'+escapeHtml(wa)+'" target="_blank" rel="noopener"><button class="btn btn-whatsapp btn-sm">💬 WhatsApp</button></a>':'')
+          +(em?'<a href="'+escapeHtml(em)+'"><button class="btn btn-email btn-sm">✉️ Correo</button></a>':'')
           +'</div></div>';
       }).join('')
     + '</div>';
